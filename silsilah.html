@@ -65,7 +65,12 @@
   <nav class="navbar navbar-dark custom-navbar shadow-sm">
     <div class="container-fluid">
       <span class="navbar-brand mb-0">Silsilah Keluarga Bani Katsuri</span>
-      <span class="text-right text-light">by : billprojectofficial</span>
+
+      <span class="text-light">
+        Total Kunjungan: <strong id="visitCount">Loading...</strong>
+      </span>
+
+      <span class="text-light small">by : billprojectofficial</span>
     </div>
   </nav>
 
@@ -146,6 +151,15 @@
       scale = minScale;
       updateTransform();
     }
+
+    fetch('https://api.countapi.xyz/hit/billkaf-silsilah-katsuri-2026/visits')
+      .then(res => res.json())
+      .then(res => {
+        document.getElementById('visitCount').innerText = res.value;
+      })
+      .catch(() => {
+        document.getElementById('visitCount').innerText = "Error";
+      });
 
   </script>
 
